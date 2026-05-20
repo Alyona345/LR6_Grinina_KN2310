@@ -1,25 +1,39 @@
-from sklearn.datasets import make_blobs
-from sklearn.cluster import KMeans
-import pandas as pd
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 
+# fig, ax = plt.subplots()
+# ax.plot([1, 2, 3, 4], [1, 4, 2, 5])
+# plt.ylabel('some numbers')
+# plt.tight_layout()
+# plt.savefig("diagram.png")
+
+from sklearn.datasets import make_blobs
+import pandas as pd
 dataset, classes = make_blobs(n_samples=200, n_features=2, centers=4, cluster_std=0.5, random_state=0)
 df = pd.DataFrame(dataset, columns=['var1', 'var2'])
 print(df.head(2))
 
-inertias = []
-k_range = range(1, 12)
+from yellowbrick.cluster import KElbowVisualizer
+from sklearn.cluster import KMeans
+model = KMeans()
+# visualizer = KElbowVisualizer(model, k=(1,12)).fit(df)
+# visualizer.show()
 
-for k in k_range:
-    model = KMeans(n_clusters=k, n_init=10, random_state=0)
-    model.fit(df)
-    inertias.append(model.inertia_)
+kmeans = KMeans(n_clusters=4, init='k-means++', random_state=0).fit(df)
+print(kmeans.labels_)
+print(kmeans.cluster_centers_)
+print(kmeans.inertia_)
+print(kmeans.n_iter_)
 
-plt.figure(figsize=(8, 5))
-plt.plot(k_range, inertias, marker='o')
-plt.xlabel('Number of clusters (k)')
-plt.ylabel('Inertia')
-plt.title('Elbow Method')
-plt.tight_layout()
-plt.savefig("elbow.png")
-print("Saved to elbow.png")
+from collections import Counter
+Counter(kmeans.labels_)
+print(Counter(kmeans.labels_))
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+sns.scatterplot(data=df, x='var1', y='var2', hue=kmeans.labels_)
+plt.tight_layout() 
+plt.savefig("cluster.png")
+plt.scatter(kmeans.cluster_centers_[:, 0], kmeans.cluster_centers_[:, 1], marker="X", c="r", s=80, label="centroids")
+plt.legend()
+plt.savefig("cluster.png")
+
