@@ -18,3 +18,9 @@ id = "cELlASBSj91u95XEzLh7_"
 uri = "file://cluster2.png"
 type = "image"
 title = "3D-кластеры K-Means"
+
+[[outputs]]
+id = "No3Z0NDUUE_20YLp5Qlp3"
+uri = "file://flowchart2.png"
+type = "image"
+title = "Блок-схема main2.py по ГОСТ 19.701"
