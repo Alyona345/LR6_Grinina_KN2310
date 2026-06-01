@@ -6,3 +6,15 @@ id = "c9ZpuAydIKEUywbuYBp5I"
 uri = "file://flowchart.png"
 type = "image"
 title = "Блок-схема по ГОСТ 19.701 — K-Means кластеризация"
+
+[[outputs]]
+id = "dXG2ttmilJG-pF8CIP4VT"
+uri = "file://elbow2.png"
+type = "image"
+title = "Метод локтя — выбор числа кластеров"
+
+[[outputs]]
+id = "cELlASBSj91u95XEzLh7_"
+uri = "file://cluster2.png"
+type = "image"
+title = "3D-кластеры K-Means"
