@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "c9ZpuAydIKEUywbuYBp5I"
+uri = "file://flowchart.png"
+type = "image"
+title = "Блок-схема по ГОСТ 19.701 — K-Means кластеризация"
