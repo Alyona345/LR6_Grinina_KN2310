@@ -5,7 +5,7 @@ modules = ["python-3.11"] # Версия языка — Python 3.11
 #БЛОК СИСТЕМНЫХ ЗАВИСИМОСТЕЙ
 [nix] # Пакеты системного уровня, устанавливаемые через менеджер Nix
 channel = "stable-25_05" # Версия канала Nix 
-packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "tcl", "tk"]  # основные библиотеки и модули
+packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "tcl", "tk"]
 
 #БЛОК НАСТРОЙКИ ТЕСТИРОВАНИЯ
 [unitTest]
@@ -22,4 +22,4 @@ deploymentTarget = "cloudrun"  # Платформа развёртывания
 
 #БЛОК НАСТРОЙКИ ИИ-АГЕНТА
 [agent]
-expertMode = true  # Расширенный режим ИИ-агента Replit
+expertMode = true
